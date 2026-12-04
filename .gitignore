@@ -1,0 +1,7 @@
+node_modules/
+film/.hyperframes/
+film/assets/audio/
+music/bed.wav
+voice/takes/*.best.wav
+cicada_reel.mp4
+__pycache__/

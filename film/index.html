@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Playfair"; src: url("assets/fonts/PlayfairDisplay-VF.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "UMono"; src: url("assets/fonts/UbuntuMono.ttf"); font-weight: 400 700; }
+      :root {
+        --ground: #0a0a0b;
+        --panel: #141416;
+        --line: #2a2a2e;
+        --ink: #f4f1ec;
+        --dim: #8a8780;
+        --accent: #ff6a1f;
+        --ok: #3ddc84;
+        --bad: #ff4d5e;
+        --serif: "Playfair", serif;
+        --sans: "BVP", sans-serif;
+        --mono: "UMono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--ink); font-family: var(--sans); }
+
+      .bg { position: absolute; inset: 0; background:
+        radial-gradient(900px 700px at 50% 38%, rgba(255,106,31,0.10), transparent 70%),
+        radial-gradient(1200px 900px at 50% 110%, rgba(255,106,31,0.05), transparent 70%), var(--ground); }
+      .grid { position: absolute; inset: 0; opacity: 0.35;
+        background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 60px 60px; }
+      .glow { position: absolute; left: 240px; top: 420px; width: 600px; height: 600px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,106,31,0.16), transparent 65%); }
+
+      .hud { position: absolute; left: 64px; right: 64px; top: 110px; font-family: var(--mono); font-size: 30px;
+        display: flex; justify-content: space-between; letter-spacing: 0.06em; }
+      .hud-rule { position: absolute; left: 64px; right: 64px; top: 158px; height: 3px; background: var(--line); }
+      .hud-fill { width: 100%; height: 100%; background: var(--accent); transform-origin: 0 50%; }
+      .hud .n { color: var(--accent); }
+      .hud .of { color: var(--dim); }
+      .hud .tag { color: var(--ink); font-weight: 700; }
+      #clock { color: var(--dim); }
+      .hudlabels { position: relative; width: 600px; height: 36px; }
+      .hl { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+
+      .scene { position: absolute; inset: 0; }
+      .kicker { position: absolute; left: 64px; top: 200px; font-family: var(--mono); font-size: 28px; color: var(--dim); letter-spacing: 0.08em; }
+      .title { position: absolute; left: 64px; right: 64px; top: 246px; font-family: var(--serif); font-weight: 800;
+        font-size: 82px; line-height: 1.08; letter-spacing: -0.01em; }
+      .title em { font-style: normal; color: var(--accent); }
+
+      .card { position: absolute; left: 64px; right: 64px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,0.55); overflow: hidden; }
+      .card-head { display: flex; justify-content: space-between; padding: 22px 30px; border-bottom: 1px solid var(--line);
+        font-family: var(--mono); font-size: 26px; color: var(--dim); letter-spacing: 0.06em; }
+      .card-head .hot { color: var(--accent); }
+
+      .big { position: absolute; left: 64px; right: 64px; font-family: var(--sans); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+      .big-sub { position: absolute; left: 64px; right: 64px; font-family: var(--mono); font-size: 28px; color: var(--dim); letter-spacing: 0.05em; }
+
+      .row { display: flex; justify-content: space-between; align-items: center; padding: 26px 30px; font-size: 38px; border-bottom: 1px solid var(--line); }
+      .row:last-child { border-bottom: 0; }
+      .row .l { font-weight: 600; }
+      .row .r { font-family: var(--mono); font-size: 38px; display: inline-block; }
+      .strike { position: relative; color: var(--bad); }
+      .strike-line { position: absolute; left: -6px; right: -6px; top: 52%; height: 4px; background: var(--bad); transform-origin: 0 50%; display: block; }
+      .exe { color: var(--accent); }
+
+      .term { font-family: var(--mono); font-size: 34px; padding: 26px 30px; line-height: 1.55; min-height: 300px; }
+      .term .p { color: var(--accent); }
+      .out-ok { color: var(--ok); }
+      .out { color: var(--ink); }
+      .tline { white-space: pre; overflow: hidden; }
+      .chips { position: absolute; left: 64px; right: 64px; display: flex; gap: 18px; flex-wrap: wrap; }
+      .chip { font-family: var(--mono); font-size: 28px; padding: 14px 22px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+      .chip.hot { border-color: var(--accent); color: var(--accent); }
+      .chip.off { color: var(--dim); text-decoration: line-through; }
+
+      .code { font-family: var(--mono); font-size: 34px; padding: 26px 30px; line-height: 1.6; }
+      .code .c { color: var(--dim); }
+      .code .s { color: #e8c38a; }
+      .add { position: relative; margin: 0 -30px; padding: 0 30px; }
+      .add-bg { position: absolute; inset: 0; background: rgba(255,106,31,0.16); border-left: 5px solid var(--accent); transform-origin: 0 50%; display: block; }
+      .add span { position: relative; }
+      .pair { position: absolute; left: 64px; right: 64px; display: flex; gap: 24px; }
+      .pill { flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 26px 30px; border-radius: 16px;
+        background: var(--panel); border: 1px solid var(--line); font-family: var(--mono); font-size: 40px; }
+      .pill .ck { color: var(--ok); font-family: var(--sans); font-weight: 800; }
+
+      .wave-row { display: flex; align-items: center; gap: 22px; padding: 22px 30px; border-bottom: 1px solid var(--line); }
+      .wave-row .who { width: 170px; font-family: var(--mono); font-size: 28px; color: var(--dim); }
+      .bars { flex: 1; height: 90px; display: flex; align-items: center; gap: 6px; }
+      .bar { flex: 1; height: 100%; border-radius: 4px; transform-origin: 50% 50%; display: block; }
+      .v0 .bar { background: var(--ink); }
+      .v1 .bar { background: var(--accent); }
+      .ticks { display: flex; gap: 14px; padding: 26px 30px; }
+      .tick { flex: 1; height: 64px; border-radius: 10px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 34px; color: var(--ground); position: relative; overflow: hidden; }
+      .tick-fill { position: absolute; inset: 0; background: var(--ok); transform-origin: 50% 100%; display: block; }
+      .tick b { position: relative; }
+      .minutes { position: absolute; left: 64px; right: 64px; padding: 26px 30px; border-radius: 16px; border: 1px solid var(--accent);
+        background: rgba(255,106,31,0.07); font-size: 34px; display: flex; justify-content: space-between; align-items: center; }
+      .minutes .k { font-family: var(--mono); color: var(--accent); font-size: 28px; }
+
+      .warn { position: absolute; left: 64px; right: 64px; padding: 28px 32px; border-radius: 16px; background: var(--panel);
+        border: 1px solid var(--line); border-left: 6px solid var(--accent); }
+      .warn .k { font-family: var(--mono); font-size: 26px; color: var(--accent); letter-spacing: 0.08em; }
+      .warn .v { font-size: 40px; font-weight: 600; margin-top: 8px; }
+      .warn .d { font-size: 30px; color: var(--dim); margin-top: 6px; }
+
+      .ring { position: absolute; left: 340px; top: 420px; width: 400px; height: 400px; border-radius: 50%; border: 4px dashed var(--accent); }
+      .logo { position: absolute; left: 370px; top: 450px; width: 340px; height: 340px; display: block; filter: drop-shadow(0 20px 60px rgba(255,106,31,0.35)); }
+      .o-name { position: absolute; left: 64px; right: 64px; top: 870px; text-align: center; font-family: var(--serif); font-weight: 800; font-size: 96px; }
+      .o-tag { position: absolute; left: 64px; right: 64px; top: 1000px; text-align: center; font-family: var(--mono); font-size: 32px; color: var(--accent); }
+      .o-line { position: absolute; left: 140px; right: 140px; top: 1080px; text-align: center; font-size: 34px; color: var(--dim);
+        padding: 16px 0; border: 1px solid var(--line); border-radius: 999px; }
+
+      .cap { position: absolute; left: 80px; right: 80px; top: 1560px; display: flex; justify-content: center; opacity: 0; }
+      .cap-in { padding: 18px 34px; border-radius: 22px; background: rgba(10,10,11,0.82); border: 1px solid var(--line);
+        font-size: 52px; font-weight: 800; text-align: center; line-height: 1.25; max-width: 920px; }
+      .cw { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.566" data-width="1080" data-height="1920">
+      <div class="bg"></div>
+      <div class="grid"></div>
+      <div class="glow" id="glow"></div>
+
+      <div class="hud-rule"><div class="hud-fill" id="hudfill"></div></div>
+      <div class="hud"><span class="hudlabels"><span class="hl" id="hl1"><span class="n">01</span><span class="of"> /05 </span><span class="tag">HOOK</span></span><span class="hl" id="hl2"><span class="n">02</span><span class="of"> /05 </span><span class="tag">BUILD</span></span><span class="hl" id="hl3"><span class="n">03</span><span class="of"> /05 </span><span class="tag">TIẾNG VIỆT</span></span><span class="hl" id="hl4"><span class="n">04</span><span class="of"> /05 </span><span class="tag">HỌP THỬ</span></span><span class="hl" id="hl5"><span class="n">05</span><span class="of"> /05 </span><span class="tag">LƯU Ý</span></span><span class="hl" id="hl6"><span class="n">◆</span><span class="of"> /05 </span><span class="tag">CICADA</span></span></span><span id="clock">00:00.0</span></div>
+
+      <section id="s1" class="scene clip" data-start="0.0" data-duration="10.05" data-track-index="1">
+        <div class="kicker" id="s1k">MÃ NGUỒN MỞ · WQUGURU/CICADA V1.11.0</div>
+        <h1 class="title" id="s1t">Phiên dịch viên <em>90 MB</em> chạy ngay trên máy mình</h1>
+        <div class="card" id="s1card" style="top: 560px">
+          <div class="card-head"><span>PHIÊN DỊCH CUỘC HỌP</span><span class="hot">SO SÁNH</span></div>
+          <div class="row"><span class="l">Thuê phiên dịch viên</span><span class="r strike">tính theo giờ<i class="strike-line" id="s1strike"></i></span></div>
+          <div class="row"><span class="l">Cicada · tự build</span><span class="r exe" id="s1new">mã nguồn mở</span></div>
+          <div class="row"><span class="l">Ngôn ngữ</span><span class="r">VI ⇄ EN</span></div>
+        </div>
+        <div class="big" id="s1big" style="top: 1060px; font-size: 230px"><span id="s1num">0</span><span style="font-size: 120px; color: var(--accent)"> MB</span></div>
+        <div class="big-sub" id="s1sub" style="top: 1310px">MỘT FILE EXE DUY NHẤT · WINDOWS X64</div>
+      </section>
+
+      <section id="s2" class="scene clip" data-start="10.05" data-duration="10.042" data-track-index="1">
+        <div class="kicker" id="s2k">BUILD · .NET 10 SDK</div>
+        <h1 class="title" id="s2t">Từ mã nguồn tới <em>file chạy được</em></h1>
+        <div class="card" id="s2card" style="top: 560px">
+          <div class="card-head"><span>terminal · cicada-src</span><span class="hot">WIN-X64</span></div>
+          <div class="term">
+            <div class="tline" id="s2l1"><span class="p">$ </span>dotnet build Cicada.Tests</div>
+            <div class="tline out-ok" id="s2l2">  Passed! 223/223 · Failed: 0</div>
+            <div class="tline" id="s2l3"><span class="p">$ </span>dotnet publish -r win-x64</div>
+            <div class="tline out" id="s2l4">  → Cicada.exe · 90 MB</div>
+          </div>
+        </div>
+        <div class="big" id="s2big" style="top: 1000px; font-size: 230px; color: var(--ok)"><span id="s2num">0</span><span style="font-size: 64px; color: var(--dim); letter-spacing: 0"> TEST QUA</span></div>
+        <div class="chips" id="s2chips" style="top: 1270px">
+          <span class="chip hot">.NET 10 SDK</span><span class="chip">Android APK · 18 MB</span><span class="chip off">iPhone · cần máy Mac</span>
+        </div>
+      </section>
+
+      <section id="s3" class="scene clip" data-start="20.092" data-duration="9.478" data-track-index="1">
+        <div class="kicker" id="s3k">TIẾNG VIỆT · NGHE &amp; DỊCH</div>
+        <h1 class="title" id="s3t">Dạy nó nghe <em>tiếng Việt</em></h1>
+        <div class="card" id="s3card" style="top: 560px">
+          <div class="card-head"><span>Cicada.Core/Support.cs</span><span class="hot">+1 DÒNG</span></div>
+          <div class="code">
+            <div><span class="c">// ngôn ngữ nguồn / đích</span></div>
+            <div>Languages = [</div>
+            <div>&nbsp;&nbsp;(<span class="s">"English"</span>, <span class="s">"en"</span>),</div>
+            <div><span class="c">&nbsp;&nbsp;// …</span></div>
+            <div class="add" id="s3add"><i class="add-bg" id="s3addbg"></i><span>+ (<span class="s">"Tiếng Việt"</span>, <span class="s">"vi"</span>),</span></div>
+            <div>]</div>
+          </div>
+        </div>
+        <div class="pair" id="s3p1" style="top: 1090px"><div class="pill"><span>VI → EN</span><span class="ck">✓</span></div><div class="pill"><span>EN → VI</span><span class="ck">✓</span></div></div>
+        <div class="chips" id="s3chips" style="top: 1250px"><span class="chip hot">Giọng đọc: Microsoft An (vi-VN)</span><span class="chip">Biên bản tiếng Việt</span></div>
+      </section>
+
+      <section id="s4" class="scene clip" data-start="29.57" data-duration="9.948" data-track-index="1">
+        <div class="kicker" id="s4k">HỌP THỬ · 2 GIỌNG ANH + 1 GIỌNG VIỆT</div>
+        <h1 class="title" id="s4t"><em>10/10</em> câu dịch đúng</h1>
+        <div class="card" id="s4card" style="top: 560px">
+          <div class="card-head"><span>mic on · tách người nói</span><span class="hot">● REC</span></div>
+          <div class="wave-row v0"><span class="who">VOICE 0</span><div class="bars" id="s4b0"></div></div>
+          <div class="wave-row v1"><span class="who">VOICE 1</span><div class="bars" id="s4b1"></div></div>
+          <div class="ticks" id="s4ticks"></div>
+        </div>
+        <div class="big" id="s4big" style="top: 1030px; font-size: 230px"><span id="s4num">0</span><span style="color: var(--dim)">/10</span></div>
+        <div class="minutes" id="s4min" style="top: 1300px"><span>Biên bản tiếng Việt</span><span class="k">2 CHỦ ĐỀ · 3 VIỆC CẦN LÀM</span></div>
+      </section>
+
+      <section id="s5" class="scene clip" data-start="39.518" data-duration="10.94" data-track-index="1">
+        <div class="kicker" id="s5k">LƯU Ý · TRƯỚC KHI DÙNG THẬT</div>
+        <h1 class="title" id="s5t">Không phải <em>miễn phí</em> hoàn toàn</h1>
+        <div class="warn" id="s5w1" style="top: 560px"><div class="k">01 · KEY AI</div><div class="v">Ling / OpenRouter</div><div class="d">Trả tiền theo lượt dùng</div></div>
+        <div class="warn" id="s5w2" style="top: 800px"><div class="k">02 · VB-CABLE</div><div class="v">Cáp âm thanh ảo</div><div class="d">Để người bên kia nghe được bản dịch</div></div>
+        <div class="warn" id="s5w3" style="top: 1040px"><div class="k">03 · TỰ DỪNG KHI CÚP MÁY</div><div class="v">Chỉ Zoom · Teams · Webex</div><div class="d">Google Meet: phải tự bấm dừng</div></div>
+      </section>
+
+      <section id="s6" class="scene clip" data-start="50.458" data-duration="5.108" data-track-index="1">
+        <div class="ring" id="oring"></div>
+        <img class="logo" id="ologo" src="assets/mitu_logo.png" alt="Mitu" />
+        <div class="o-name" id="oname">Theo dõi Mitu</div>
+        <div class="o-tag" id="otag">CICADA · .NET 10 · VI ⇄ EN · 10/10</div>
+        <div class="o-line" id="oline">Công cụ mã nguồn mở · chạy được thật</div>
+      </section>
+
+      <div id="caps" class="clip" data-start="0" data-duration="55.566" data-track-index="2"><div class="cap" id="cap0"><div class="cap-in"><span class="cw" id="cap0w0">Một</span> <span class="cw" id="cap0w1">cuộc</span> <span class="cw" id="cap0w2">họp</span></div></div><div class="cap" id="cap1"><div class="cap-in"><span class="cw" id="cap1w0">người</span> <span class="cw" id="cap1w1">nói</span> <span class="cw" id="cap1w2">tiếng</span> <span class="cw" id="cap1w3">Anh</span></div></div><div class="cap" id="cap2"><div class="cap-in"><span class="cw" id="cap2w0">người</span> <span class="cw" id="cap2w1">nói</span> <span class="cw" id="cap2w2">tiếng</span> <span class="cw" id="cap2w3">Việt</span></div></div><div class="cap" id="cap3"><div class="cap-in"><span class="cw" id="cap3w0">Thay</span> <span class="cw" id="cap3w1">vì</span> <span class="cw" id="cap3w2">thuê</span> <span class="cw" id="cap3w3">phiên</span> <span class="cw" id="cap3w4">dịch</span></div></div><div class="cap" id="cap4"><div class="cap-in"><span class="cw" id="cap4w0">mình</span> <span class="cw" id="cap4w1">tự</span> <span class="cw" id="cap4w2">build</span> <span class="cw" id="cap4w3">một</span> <span class="cw" id="cap4w4">phiên</span> <span class="cw" id="cap4w5">dịch</span></div></div><div class="cap" id="cap5"><div class="cap-in"><span class="cw" id="cap5w0">viên</span> <span class="cw" id="cap5w1">từ</span> <span class="cw" id="cap5w2">mã</span> <span class="cw" id="cap5w3">nguồn</span> <span class="cw" id="cap5w4">mở</span></div></div><div class="cap" id="cap6"><div class="cap-in"><span class="cw" id="cap6w0">gói</span> <span class="cw" id="cap6w1">gọn</span> <span class="cw" id="cap6w2">trong</span> <span class="cw" id="cap6w3">một</span></div></div><div class="cap" id="cap7"><div class="cap-in"><span class="cw" id="cap7w0">file</span> <span class="cw" id="cap7w1">90</span> <span class="cw" id="cap7w2">MB</span></div></div><div class="cap" id="cap8"><div class="cap-in"><span class="cw" id="cap8w0">Cài</span> <span class="cw" id="cap8w1">đặt</span> <span class="cw" id="cap8w2">.NET</span> <span class="cw" id="cap8w3">10</span></div></div><div class="cap" id="cap9"><div class="cap-in"><span class="cw" id="cap9w0">chạy</span> <span class="cw" id="cap9w1">bộ</span> <span class="cw" id="cap9w2">test</span></div></div><div class="cap" id="cap10"><div class="cap-in"><span class="cw" id="cap10w0">223</span> <span class="cw" id="cap10w1">bài</span></div></div><div class="cap" id="cap11"><div class="cap-in"><span class="cw" id="cap11w0">qua</span> <span class="cw" id="cap11w1">hết</span></div></div><div class="cap" id="cap12"><div class="cap-in"><span class="cw" id="cap12w0">Đóng</span> <span class="cw" id="cap12w1">gói</span> <span class="cw" id="cap12w2">thành</span> <span class="cw" id="cap12w3">một</span></div></div><div class="cap" id="cap13"><div class="cap-in"><span class="cw" id="cap13w0">file</span> <span class="cw" id="cap13w1">cho</span> <span class="cw" id="cap13w2">Windows</span></div></div><div class="cap" id="cap14"><div class="cap-in"><span class="cw" id="cap14w0">thêm</span> <span class="cw" id="cap14w1">một</span> <span class="cw" id="cap14w2">bản</span> <span class="cw" id="cap14w3">cho</span> <span class="cw" id="cap14w4">Android</span></div></div><div class="cap" id="cap15"><div class="cap-in"><span class="cw" id="cap15w0">Còn</span> <span class="cw" id="cap15w1">iPhone</span> <span class="cw" id="cap15w2">thì</span> <span class="cw" id="cap15w3">chịu</span></div></div><div class="cap" id="cap16"><div class="cap-in"><span class="cw" id="cap16w0">phải</span> <span class="cw" id="cap16w1">có</span> <span class="cw" id="cap16w2">máy</span> <span class="cw" id="cap16w3">Mac</span></div></div><div class="cap" id="cap17"><div class="cap-in"><span class="cw" id="cap17w0">Bản</span> <span class="cw" id="cap17w1">gốc</span> <span class="cw" id="cap17w2">chưa</span> <span class="cw" id="cap17w3">có</span> <span class="cw" id="cap17w4">tiếng</span> <span class="cw" id="cap17w5">Việt</span></div></div><div class="cap" id="cap18"><div class="cap-in"><span class="cw" id="cap18w0">Mình</span> <span class="cw" id="cap18w1">thêm</span> <span class="cw" id="cap18w2">đúng</span> <span class="cw" id="cap18w3">một</span> <span class="cw" id="cap18w4">dòng</span> <span class="cw" id="cap18w5">vào</span></div></div><div class="cap" id="cap19"><div class="cap-in"><span class="cw" id="cap19w0">danh</span> <span class="cw" id="cap19w1">sách</span> <span class="cw" id="cap19w2">ngôn</span> <span class="cw" id="cap19w3">ngữ</span></div></div><div class="cap" id="cap20"><div class="cap-in"><span class="cw" id="cap20w0">mượn</span> <span class="cw" id="cap20w1">giọng</span> <span class="cw" id="cap20w2">đọc</span> <span class="cw" id="cap20w3">của</span> <span class="cw" id="cap20w4">Windows</span></div></div><div class="cap" id="cap21"><div class="cap-in"><span class="cw" id="cap21w0">Thử</span> <span class="cw" id="cap21w1">thật</span></div></div><div class="cap" id="cap22"><div class="cap-in"><span class="cw" id="cap22w0">Việt</span> <span class="cw" id="cap22w1">sang</span> <span class="cw" id="cap22w2">Anh</span> <span class="cw" id="cap22w3">đúng</span></div></div><div class="cap" id="cap23"><div class="cap-in"><span class="cw" id="cap23w0">Anh</span> <span class="cw" id="cap23w1">sang</span> <span class="cw" id="cap23w2">Việt</span> <span class="cw" id="cap23w3">cũng</span> <span class="cw" id="cap23w4">đúng</span></div></div><div class="cap" id="cap24"><div class="cap-in"><span class="cw" id="cap24w0">Dựng</span> <span class="cw" id="cap24w1">một</span> <span class="cw" id="cap24w2">cuộc</span> <span class="cw" id="cap24w3">họp</span> <span class="cw" id="cap24w4">giả</span></div></div><div class="cap" id="cap25"><div class="cap-in"><span class="cw" id="cap25w0">hai</span> <span class="cw" id="cap25w1">giọng</span> <span class="cw" id="cap25w2">tiếng</span> <span class="cw" id="cap25w3">Anh</span></div></div><div class="cap" id="cap26"><div class="cap-in"><span class="cw" id="cap26w0">một</span> <span class="cw" id="cap26w1">giọng</span> <span class="cw" id="cap26w2">tiếng</span> <span class="cw" id="cap26w3">Việt</span></div></div><div class="cap" id="cap27"><div class="cap-in"><span class="cw" id="cap27w0">Kết</span> <span class="cw" id="cap27w1">quả</span></div></div><div class="cap" id="cap28"><div class="cap-in"><span class="cw" id="cap28w0">10/10</span> <span class="cw" id="cap28w1">câu</span> <span class="cw" id="cap28w2">đúng</span></div></div><div class="cap" id="cap29"><div class="cap-in"><span class="cw" id="cap29w0">tự</span> <span class="cw" id="cap29w1">tách</span> <span class="cw" id="cap29w2">được</span> <span class="cw" id="cap29w3">hai</span> <span class="cw" id="cap29w4">người</span> <span class="cw" id="cap29w5">nói</span></div></div><div class="cap" id="cap30"><div class="cap-in"><span class="cw" id="cap30w0">và</span> <span class="cw" id="cap30w1">cuối</span> <span class="cw" id="cap30w2">buổi</span> <span class="cw" id="cap30w3">tự</span> <span class="cw" id="cap30w4">viết</span> <span class="cw" id="cap30w5">biên</span></div></div><div class="cap" id="cap31"><div class="cap-in"><span class="cw" id="cap31w0">bản</span> <span class="cw" id="cap31w1">tiếng</span> <span class="cw" id="cap31w2">Việt</span></div></div><div class="cap" id="cap32"><div class="cap-in"><span class="cw" id="cap32w0">Nhưng</span> <span class="cw" id="cap32w1">đừng</span> <span class="cw" id="cap32w2">tin</span> <span class="cw" id="cap32w3">chữ</span> <span class="cw" id="cap32w4">miễn</span> <span class="cw" id="cap32w5">phí</span></div></div><div class="cap" id="cap33"><div class="cap-in"><span class="cw" id="cap33w0">Bạn</span> <span class="cw" id="cap33w1">vẫn</span> <span class="cw" id="cap33w2">cần</span> <span class="cw" id="cap33w3">key</span> <span class="cw" id="cap33w4">AI</span></div></div><div class="cap" id="cap34"><div class="cap-in"><span class="cw" id="cap34w0">trả</span> <span class="cw" id="cap34w1">tiền</span> <span class="cw" id="cap34w2">theo</span> <span class="cw" id="cap34w3">lượt</span> <span class="cw" id="cap34w4">dùng</span></div></div><div class="cap" id="cap35"><div class="cap-in"><span class="cw" id="cap35w0">Muốn</span> <span class="cw" id="cap35w1">người</span> <span class="cw" id="cap35w2">bên</span> <span class="cw" id="cap35w3">kia</span></div></div><div class="cap" id="cap36"><div class="cap-in"><span class="cw" id="cap36w0">nghe</span> <span class="cw" id="cap36w1">được</span> <span class="cw" id="cap36w2">bản</span> <span class="cw" id="cap36w3">dịch</span></div></div><div class="cap" id="cap37"><div class="cap-in"><span class="cw" id="cap37w0">phải</span> <span class="cw" id="cap37w1">cài</span> <span class="cw" id="cap37w2">thêm</span> <span class="cw" id="cap37w3">cáp</span></div></div><div class="cap" id="cap38"><div class="cap-in"><span class="cw" id="cap38w0">âm</span> <span class="cw" id="cap38w1">thanh</span> <span class="cw" id="cap38w2">ảo</span></div></div><div class="cap" id="cap39"><div class="cap-in"><span class="cw" id="cap39w0">Và</span> <span class="cw" id="cap39w1">với</span> <span class="cw" id="cap39w2">Google</span> <span class="cw" id="cap39w3">Meet</span></div></div><div class="cap" id="cap40"><div class="cap-in"><span class="cw" id="cap40w0">bạn</span> <span class="cw" id="cap40w1">phải</span> <span class="cw" id="cap40w2">tự</span> <span class="cw" id="cap40w3">bấm</span> <span class="cw" id="cap40w4">dừng</span></div></div><div class="cap" id="cap41"><div class="cap-in"><span class="cw" id="cap41w0">Theo</span> <span class="cw" id="cap41w1">dõi</span> <span class="cw" id="cap41w2">để</span> <span class="cw" id="cap41w3">xem</span> <span class="cw" id="cap41w4">thêm</span> <span class="cw" id="cap41w5">những</span></div></div><div class="cap" id="cap42"><div class="cap-in"><span class="cw" id="cap42w0">công</span> <span class="cw" id="cap42w1">cụ</span> <span class="cw" id="cap42w2">mã</span> <span class="cw" id="cap42w3">nguồn</span></div></div><div class="cap" id="cap43"><div class="cap-in"><span class="cw" id="cap43w0">mở</span> <span class="cw" id="cap43w1">chạy</span> <span class="cw" id="cap43w2">được</span> <span class="cw" id="cap43w3">thật</span></div></div></div>
+
+      <audio id="vo1" src="assets/audio/l1.wav" data-start="0.3" data-duration="9.25" data-track-index="3"></audio>
+      <audio id="vo2" src="assets/audio/l2.wav" data-start="10.35" data-duration="9.242" data-track-index="3"></audio>
+      <audio id="vo3" src="assets/audio/l3.wav" data-start="20.392" data-duration="8.678" data-track-index="3"></audio>
+      <audio id="vo4" src="assets/audio/l4.wav" data-start="29.87" data-duration="9.148" data-track-index="3"></audio>
+      <audio id="vo5" src="assets/audio/l5.wav" data-start="39.818" data-duration="10.14" data-track-index="3"></audio>
+      <audio id="vo6" src="assets/audio/l6.wav" data-start="50.758" data-duration="3.208" data-track-index="3"></audio>
+      <audio id="bgm" src="assets/audio/bed.wav" data-start="0" data-duration="55.566" data-track-index="4"></audio>
+    </div>
+    <script>
+      const DATA = {"total": 55.566, "sections": [{"id": "s1", "start": 0.0, "dur": 10.05}, {"id": "s2", "start": 10.05, "dur": 10.042}, {"id": "s3", "start": 20.092, "dur": 9.478}, {"id": "s4", "start": 29.57, "dur": 9.948}, {"id": "s5", "start": 39.518, "dur": 10.94}, {"id": "s6", "start": 50.458, "dur": 5.108}], "captions": [{"start": 0.3, "end": 1.26, "words": [{"w": "Một", "s": 0.3}, {"w": "cuộc", "s": 0.62}, {"w": "họp", "s": 0.94}]}, {"start": 1.26, "end": 2.06, "words": [{"w": "người", "s": 1.26}, {"w": "nói", "s": 1.46}, {"w": "tiếng", "s": 1.66}, {"w": "Anh", "s": 1.86}]}, {"start": 2.06, "end": 3.5, "words": [{"w": "người", "s": 2.06}, {"w": "nói", "s": 2.42}, {"w": "tiếng", "s": 2.78}, {"w": "Việt", "s": 3.14}]}, {"start": 3.5, "end": 4.62, "words": [{"w": "Thay", "s": 3.5}, {"w": "vì", "s": 3.724}, {"w": "thuê", "s": 3.948}, {"w": "phiên", "s": 4.172}, {"w": "dịch", "s": 4.396}]}, {"start": 4.62, "end": 5.885, "words": [{"w": "mình", "s": 4.62}, {"w": "tự", "s": 4.831}, {"w": "build", "s": 5.042}, {"w": "một", "s": 5.253}, {"w": "phiên", "s": 5.464}, {"w": "dịch", "s": 5.675}]}, {"start": 5.885, "end": 6.94, "words": [{"w": "viên", "s": 5.885}, {"w": "từ", "s": 6.096}, {"w": "mã", "s": 6.307}, {"w": "nguồn", "s": 6.518}, {"w": "mở", "s": 6.729}]}, {"start": 6.94, "end": 8.431, "words": [{"w": "gói", "s": 6.94}, {"w": "gọn", "s": 7.313}, {"w": "trong", "s": 7.686}, {"w": "một", "s": 8.059}]}, {"start": 8.431, "end": 9.55, "words": [{"w": "file", "s": 8.431}, {"w": "90", "s": 8.804}, {"w": "MB", "s": 9.177}]}, {"start": 10.35, "end": 11.81, "words": [{"w": "Cài", "s": 10.35}, {"w": "đặt", "s": 10.715}, {"w": ".NET", "s": 11.08}, {"w": "10", "s": 11.445}]}, {"start": 11.81, "end": 12.65, "words": [{"w": "chạy", "s": 11.81}, {"w": "bộ", "s": 12.09}, {"w": "test", "s": 12.37}]}, {"start": 12.65, "end": 14.81, "words": [{"w": "223", "s": 12.65}, {"w": "bài", "s": 13.73}]}, {"start": 14.81, "end": 14.89, "words": [{"w": "qua", "s": 14.81}, {"w": "hết", "s": 14.85}]}, {"start": 14.89, "end": 15.77, "words": [{"w": "Đóng", "s": 14.89}, {"w": "gói", "s": 15.11}, {"w": "thành", "s": 15.33}, {"w": "một", "s": 15.55}]}, {"start": 15.77, "end": 16.43, "words": [{"w": "file", "s": 15.77}, {"w": "cho", "s": 15.99}, {"w": "Windows", "s": 16.21}]}, {"start": 16.43, "end": 18.21, "words": [{"w": "thêm", "s": 16.43}, {"w": "một", "s": 16.786}, {"w": "bản", "s": 17.142}, {"w": "cho", "s": 17.498}, {"w": "Android", "s": 17.854}]}, {"start": 18.21, "end": 19.05, "words": [{"w": "Còn", "s": 18.21}, {"w": "iPhone", "s": 18.42}, {"w": "thì", "s": 18.63}, {"w": "chịu", "s": 18.84}]}, {"start": 19.05, "end": 19.66, "words": [{"w": "phải", "s": 19.05}, {"w": "có", "s": 19.202}, {"w": "máy", "s": 19.355}, {"w": "Mac", "s": 19.507}]}, {"start": 20.392, "end": 22.172, "words": [{"w": "Bản", "s": 20.392}, {"w": "gốc", "s": 20.689}, {"w": "chưa", "s": 20.985}, {"w": "có", "s": 21.282}, {"w": "tiếng", "s": 21.579}, {"w": "Việt", "s": 21.875}]}, {"start": 22.172, "end": 23.6, "words": [{"w": "Mình", "s": 22.172}, {"w": "thêm", "s": 22.41}, {"w": "đúng", "s": 22.648}, {"w": "một", "s": 22.886}, {"w": "dòng", "s": 23.124}, {"w": "vào", "s": 23.362}]}, {"start": 23.6, "end": 24.552, "words": [{"w": "danh", "s": 23.6}, {"w": "sách", "s": 23.838}, {"w": "ngôn", "s": 24.076}, {"w": "ngữ", "s": 24.314}]}, {"start": 24.552, "end": 26.132, "words": [{"w": "mượn", "s": 24.552}, {"w": "giọng", "s": 24.868}, {"w": "đọc", "s": 25.184}, {"w": "của", "s": 25.5}, {"w": "Windows", "s": 25.816}]}, {"start": 26.132, "end": 27.012, "words": [{"w": "Thử", "s": 26.132}, {"w": "thật", "s": 26.572}]}, {"start": 27.012, "end": 28.112, "words": [{"w": "Việt", "s": 27.012}, {"w": "sang", "s": 27.287}, {"w": "Anh", "s": 27.562}, {"w": "đúng", "s": 27.837}]}, {"start": 28.112, "end": 29.062, "words": [{"w": "Anh", "s": 28.112}, {"w": "sang", "s": 28.302}, {"w": "Việt", "s": 28.492}, {"w": "cũng", "s": 28.682}, {"w": "đúng", "s": 28.872}]}, {"start": 29.87, "end": 31.43, "words": [{"w": "Dựng", "s": 29.87}, {"w": "một", "s": 30.182}, {"w": "cuộc", "s": 30.494}, {"w": "họp", "s": 30.806}, {"w": "giả", "s": 31.118}]}, {"start": 31.43, "end": 32.29, "words": [{"w": "hai", "s": 31.43}, {"w": "giọng", "s": 31.645}, {"w": "tiếng", "s": 31.86}, {"w": "Anh", "s": 32.075}]}, {"start": 32.29, "end": 33.47, "words": [{"w": "một", "s": 32.29}, {"w": "giọng", "s": 32.585}, {"w": "tiếng", "s": 32.88}, {"w": "Việt", "s": 33.175}]}, {"start": 33.47, "end": 34.61, "words": [{"w": "Kết", "s": 33.47}, {"w": "quả", "s": 34.04}]}, {"start": 34.61, "end": 35.87, "words": [{"w": "10/10", "s": 34.61}, {"w": "câu", "s": 35.03}, {"w": "đúng", "s": 35.45}]}, {"start": 35.87, "end": 37.35, "words": [{"w": "tự", "s": 35.87}, {"w": "tách", "s": 36.117}, {"w": "được", "s": 36.363}, {"w": "hai", "s": 36.61}, {"w": "người", "s": 36.857}, {"w": "nói", "s": 37.103}]}, {"start": 37.35, "end": 38.543, "words": [{"w": "và", "s": 37.35}, {"w": "cuối", "s": 37.549}, {"w": "buổi", "s": 37.748}, {"w": "tự", "s": 37.947}, {"w": "viết", "s": 38.146}, {"w": "biên", "s": 38.344}]}, {"start": 38.543, "end": 39.14, "words": [{"w": "bản", "s": 38.543}, {"w": "tiếng", "s": 38.742}, {"w": "Việt", "s": 38.941}]}, {"start": 39.818, "end": 41.778, "words": [{"w": "Nhưng", "s": 39.818}, {"w": "đừng", "s": 40.145}, {"w": "tin", "s": 40.471}, {"w": "chữ", "s": 40.798}, {"w": "miễn", "s": 41.125}, {"w": "phí", "s": 41.451}]}, {"start": 41.778, "end": 43.218, "words": [{"w": "Bạn", "s": 41.778}, {"w": "vẫn", "s": 42.066}, {"w": "cần", "s": 42.354}, {"w": "key", "s": 42.642}, {"w": "AI", "s": 42.93}]}, {"start": 43.218, "end": 44.698, "words": [{"w": "trả", "s": 43.218}, {"w": "tiền", "s": 43.514}, {"w": "theo", "s": 43.81}, {"w": "lượt", "s": 44.106}, {"w": "dùng", "s": 44.402}]}, {"start": 44.698, "end": 45.498, "words": [{"w": "Muốn", "s": 44.698}, {"w": "người", "s": 44.898}, {"w": "bên", "s": 45.098}, {"w": "kia", "s": 45.298}]}, {"start": 45.498, "end": 46.298, "words": [{"w": "nghe", "s": 45.498}, {"w": "được", "s": 45.698}, {"w": "bản", "s": 45.898}, {"w": "dịch", "s": 46.098}]}, {"start": 46.298, "end": 47.235, "words": [{"w": "phải", "s": 46.298}, {"w": "cài", "s": 46.532}, {"w": "thêm", "s": 46.767}, {"w": "cáp", "s": 47.001}]}, {"start": 47.235, "end": 47.938, "words": [{"w": "âm", "s": 47.235}, {"w": "thanh", "s": 47.469}, {"w": "ảo", "s": 47.704}]}, {"start": 47.938, "end": 49.058, "words": [{"w": "Và", "s": 47.938}, {"w": "với", "s": 48.218}, {"w": "Google", "s": 48.498}, {"w": "Meet", "s": 48.778}]}, {"start": 49.058, "end": 50.068, "words": [{"w": "bạn", "s": 49.058}, {"w": "phải", "s": 49.26}, {"w": "tự", "s": 49.462}, {"w": "bấm", "s": 49.664}, {"w": "dừng", "s": 49.866}]}, {"start": 50.758, "end": 52.168, "words": [{"w": "Theo", "s": 50.758}, {"w": "dõi", "s": 50.993}, {"w": "để", "s": 51.228}, {"w": "xem", "s": 51.463}, {"w": "thêm", "s": 51.698}, {"w": "những", "s": 51.933}]}, {"start": 52.168, "end": 53.108, "words": [{"w": "công", "s": 52.168}, {"w": "cụ", "s": 52.403}, {"w": "mã", "s": 52.638}, {"w": "nguồn", "s": 52.873}]}, {"start": 53.108, "end": 54.048, "words": [{"w": "mở", "s": 53.108}, {"w": "chạy", "s": 53.343}, {"w": "được", "s": 53.578}, {"w": "thật", "s": 53.813}]}]};
+      const tl = gsap.timeline({ paused: true });
+      const S = Object.fromEntries(DATA.sections.map((s) => [s.id, s]));
+      const pad = (n) => String(n).padStart(2, "0");
+
+      const clockEl = document.getElementById("clock");
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: DATA.total, duration: DATA.total, ease: "none",
+        onUpdate: () => { const t = clock.t; clockEl.textContent = `${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}.${Math.floor((t * 10) % 10)}`; } }, 0);
+      tl.fromTo("#hudfill", { scaleX: 0 }, { scaleX: 1, duration: DATA.total, ease: "none" }, 0);
+      DATA.sections.forEach((s, i) => {
+        const el = `#hl${i + 1}`;
+        tl.fromTo(el, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, s.start);
+        if (i < DATA.sections.length - 1) tl.to(el, { opacity: 0, duration: 0.15 }, s.start + s.dur - 0.15);
+      });
+
+      const enter = (id, extra, t0) => {
+        tl.fromTo(`#${id}k`, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t0);
+        tl.fromTo(`#${id}t`, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, t0 + 0.08);
+        extra.forEach(([sel, at]) => tl.fromTo(sel, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, t0 + at));
+      };
+      const counter = (sel, to, t0, dur) => {
+        const o = { v: 0 }; const el = document.querySelector(sel);
+        tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, t0);
+      };
+
+      { const t = S.s1.start; const d = S.s1.dur;
+        enter("s1", [["#s1card", 0.3], ["#s1big", 0.9], ["#s1sub", 1.1]], t);
+        tl.fromTo("#s1strike", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, t + d * 0.35);
+        tl.fromTo("#s1new", { scale: 0.8 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, t + d * 0.45);
+        counter("#s1num", 90, t + d * 0.6, 1.6);
+        tl.fromTo("#glow", { scale: 1, opacity: 1 }, { scale: 1.25, opacity: 0.7, duration: d, ease: "sine.inOut" }, t);
+      }
+      { const t = S.s2.start; const d = S.s2.dur;
+        enter("s2", [["#s2card", 0.3], ["#s2big", 0.8]], t);
+        ["#s2l1", "#s2l2", "#s2l3", "#s2l4"].forEach((sel, i) => {
+          tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: i % 2 ? 0.3 : 0.8, ease: "none" }, t + 0.5 + i * (d * 0.13));
+        });
+        counter("#s2num", 223, t + d * 0.15, 2.2);
+        tl.fromTo("#s2chips .chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: d * 0.14, duration: 0.4 }, t + d * 0.45);
+      }
+      { const t = S.s3.start; const d = S.s3.dur;
+        enter("s3", [["#s3card", 0.3]], t);
+        tl.fromTo("#s3add", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + d * 0.22);
+        tl.fromTo("#s3addbg", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, t + d * 0.24);
+        tl.fromTo("#s3chips .chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.25, duration: 0.4 }, t + d * 0.42);
+        tl.fromTo("#s3p1 .pill", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: d * 0.12, duration: 0.5, ease: "power3.out" }, t + d * 0.62);
+      }
+      { const t = S.s4.start; const d = S.s4.dur;
+        enter("s4", [["#s4card", 0.3], ["#s4big", 0.8], ["#s4min", d * 0.72]], t);
+        const N = 36;
+        ["#s4b0", "#s4b1"].forEach((sel, k) => {
+          const host = document.querySelector(sel);
+          const steps = Math.floor((d - 0.6) / 0.25);
+          for (let i = 0; i < N; i++) {
+            const b = document.createElement("i"); b.className = "bar"; host.appendChild(b);
+            const keys = [];
+            for (let j = 0; j <= steps; j++) {
+              const talking = Math.floor(j / 6) % 2 === k;
+              const amp = talking ? 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7 + j * 2.3 + k)) : 0.08;
+              keys.push({ scaleY: amp, duration: 0.25, ease: "sine.inOut" });
+            }
+            tl.fromTo(b, { scaleY: 0.08 }, { keyframes: keys }, t + 0.4);
+          }
+        });
+        const ticks = document.getElementById("s4ticks");
+        for (let i = 0; i < 10; i++) {
+          const el = document.createElement("div"); el.className = "tick";
+          el.innerHTML = '<i class="tick-fill"></i><b>✓</b>'; ticks.appendChild(el);
+          tl.fromTo(el.querySelector(".tick-fill"), { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power2.out" }, t + d * 0.15 + i * (d * 0.05));
+        }
+        counter("#s4num", 10, t + d * 0.15, d * 0.5);
+      }
+      { const t = S.s5.start; const d = S.s5.dur;
+        enter("s5", [], t);
+        [["#s5w1", 0.12], ["#s5w2", 0.42], ["#s5w3", 0.72]].forEach(([sel, f]) =>
+          tl.fromTo(sel, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t + d * f));
+      }
+      { const t = S.s6.start; const d = S.s6.dur;
+        tl.fromTo("#oring", { rotation: 0, opacity: 0 }, { rotation: 140, opacity: 1, duration: d, ease: "none" }, t);
+        tl.fromTo("#ologo", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.8)" }, t + 0.1);
+        tl.fromTo("#oname", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, t + 0.4);
+        tl.fromTo("#otag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, t + 0.8);
+        tl.fromTo("#oline", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, t + 1.1);
+      }
+
+      DATA.captions.forEach((c, i) => {
+        const el = document.getElementById(`cap${i}`);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.01 }, c.start);
+        tl.fromTo(el.firstElementChild, { y: 20, scale: 0.96 }, { y: 0, scale: 1, duration: 0.18, ease: "power2.out" }, c.start);
+        tl.to(el, { opacity: 0, duration: 0.01 }, c.end);
+        c.words.forEach((w, j) => {
+          const span = document.getElementById(`cap${i}w${j}`);
+          tl.set(span, { color: "#ff6a1f" }, w.s);
+          if (j < c.words.length - 1) tl.set(span, { color: "#f4f1ec" }, c.words[j + 1].s);
+        });
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

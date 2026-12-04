@@ -1,0 +1,987 @@
+{
+ "l1": {
+  "id": "l1",
+  "text": "Một cuộc họp, người nói tiếng Anh, người nói tiếng Việt. Thay vì thuê phiên dịch, mình tự build một phiên dịch viên từ mã nguồn mở, gói gọn trong một file chín mươi mê ga.",
+  "seed": 7,
+  "heard": "một cuộc họp người nói tiếng Anh, người nói tiếng Việt. Thay vì thuê phiên dịch, mình tự build một phiên dịch viên từ mã nguồn mở, gói gọn trong một file 90MB.",
+  "misses": 5,
+  "dur": 9.25,
+  "words": [
+   {
+    "w": "một",
+    "start": 0.0,
+    "end": 0.28
+   },
+   {
+    "w": "cuộc",
+    "start": 0.28,
+    "end": 0.42
+   },
+   {
+    "w": "họp",
+    "start": 0.42,
+    "end": 0.76
+   },
+   {
+    "w": "người",
+    "start": 0.76,
+    "end": 0.96
+   },
+   {
+    "w": "nói",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "w": "tiếng",
+    "start": 1.12,
+    "end": 1.3
+   },
+   {
+    "w": "Anh,",
+    "start": 1.3,
+    "end": 1.52
+   },
+   {
+    "w": "người",
+    "start": 1.76,
+    "end": 1.9
+   },
+   {
+    "w": "nói",
+    "start": 1.9,
+    "end": 2.04
+   },
+   {
+    "w": "tiếng",
+    "start": 2.04,
+    "end": 2.22
+   },
+   {
+    "w": "Việt.",
+    "start": 2.22,
+    "end": 2.4
+   },
+   {
+    "w": "Thay",
+    "start": 3.2,
+    "end": 3.34
+   },
+   {
+    "w": "vì",
+    "start": 3.34,
+    "end": 3.54
+   },
+   {
+    "w": "thuê",
+    "start": 3.54,
+    "end": 3.74
+   },
+   {
+    "w": "phiên",
+    "start": 3.74,
+    "end": 3.94
+   },
+   {
+    "w": "dịch,",
+    "start": 3.94,
+    "end": 4.16
+   },
+   {
+    "w": "mình",
+    "start": 4.32,
+    "end": 4.44
+   },
+   {
+    "w": "tự",
+    "start": 4.44,
+    "end": 4.7
+   },
+   {
+    "w": "build",
+    "start": 4.7,
+    "end": 4.98
+   },
+   {
+    "w": "một",
+    "start": 4.98,
+    "end": 5.22
+   },
+   {
+    "w": "phiên",
+    "start": 5.22,
+    "end": 5.44
+   },
+   {
+    "w": "dịch",
+    "start": 5.44,
+    "end": 5.64
+   },
+   {
+    "w": "viên",
+    "start": 5.64,
+    "end": 5.94
+   },
+   {
+    "w": "từ",
+    "start": 5.94,
+    "end": 6.2
+   },
+   {
+    "w": "mã",
+    "start": 6.2,
+    "end": 6.36
+   },
+   {
+    "w": "nguồn",
+    "start": 6.36,
+    "end": 6.64
+   },
+   {
+    "w": "mở,",
+    "start": 6.64,
+    "end": 7.14
+   },
+   {
+    "w": "gói",
+    "start": 7.26,
+    "end": 7.48
+   },
+   {
+    "w": "gọn",
+    "start": 7.48,
+    "end": 7.64
+   },
+   {
+    "w": "trong",
+    "start": 7.64,
+    "end": 7.84
+   },
+   {
+    "w": "một",
+    "start": 7.84,
+    "end": 8.08
+   },
+   {
+    "w": "file",
+    "start": 8.08,
+    "end": 8.26
+   },
+   {
+    "w": "90MB.",
+    "start": 8.26,
+    "end": 9.1
+   }
+  ]
+ },
+ "l2": {
+  "id": "l2",
+  "text": "Cài đặt dot net mười, chạy bộ test: hai trăm hai mươi ba bài, qua hết. Đóng gói thành một file cho Windows, thêm một bản cho Android. Còn iPhone thì chịu, phải có máy Mac.",
+  "seed": 99,
+  "heard": "Cài đặt .NET 10, chạy bộ test, 223 bài, qua hết Đóng gói thành một file cho Windows, thêm một bản cho Android Còn iPhone thì chịu, phải có máy Mac",
+  "misses": 9,
+  "dur": 9.242,
+  "words": [
+   {
+    "w": "Cài",
+    "start": 0.0,
+    "end": 0.22
+   },
+   {
+    "w": "đặt",
+    "start": 0.22,
+    "end": 0.38
+   },
+   {
+    "w": ".NET",
+    "start": 0.38,
+    "end": 0.82
+   },
+   {
+    "w": "10,",
+    "start": 0.82,
+    "end": 1.22
+   },
+   {
+    "w": "chạy",
+    "start": 1.36,
+    "end": 1.46
+   },
+   {
+    "w": "bộ",
+    "start": 1.46,
+    "end": 1.58
+   },
+   {
+    "w": "test,",
+    "start": 1.58,
+    "end": 1.92
+   },
+   {
+    "w": "223",
+    "start": 2.3,
+    "end": 2.86
+   },
+   {
+    "w": "bài,",
+    "start": 2.86,
+    "end": 3.12
+   },
+   {
+    "w": "qua",
+    "start": 3.28,
+    "end": 3.42
+   },
+   {
+    "w": "hết",
+    "start": 3.42,
+    "end": 3.76
+   },
+   {
+    "w": "Đóng",
+    "start": 3.76,
+    "end": 4.28
+   },
+   {
+    "w": "gói",
+    "start": 4.28,
+    "end": 4.46
+   },
+   {
+    "w": "thành",
+    "start": 4.46,
+    "end": 4.54
+   },
+   {
+    "w": "một",
+    "start": 4.54,
+    "end": 4.78
+   },
+   {
+    "w": "file",
+    "start": 4.78,
+    "end": 4.96
+   },
+   {
+    "w": "cho",
+    "start": 4.96,
+    "end": 5.1
+   },
+   {
+    "w": "Windows,",
+    "start": 5.1,
+    "end": 5.6
+   },
+   {
+    "w": "thêm",
+    "start": 5.78,
+    "end": 5.86
+   },
+   {
+    "w": "một",
+    "start": 5.86,
+    "end": 6.08
+   },
+   {
+    "w": "bản",
+    "start": 6.08,
+    "end": 6.26
+   },
+   {
+    "w": "cho",
+    "start": 6.26,
+    "end": 6.44
+   },
+   {
+    "w": "Android",
+    "start": 6.44,
+    "end": 7.04
+   },
+   {
+    "w": "Còn",
+    "start": 7.04,
+    "end": 7.38
+   },
+   {
+    "w": "iPhone",
+    "start": 7.38,
+    "end": 7.86
+   },
+   {
+    "w": "thì",
+    "start": 7.86,
+    "end": 8.08
+   },
+   {
+    "w": "chịu,",
+    "start": 8.08,
+    "end": 8.5
+   },
+   {
+    "w": "phải",
+    "start": 8.62,
+    "end": 8.7
+   },
+   {
+    "w": "có",
+    "start": 8.7,
+    "end": 8.86
+   },
+   {
+    "w": "máy",
+    "start": 8.86,
+    "end": 9.08
+   },
+   {
+    "w": "Mac",
+    "start": 9.08,
+    "end": 9.16
+   }
+  ]
+ },
+ "l3": {
+  "id": "l3",
+  "text": "Bản gốc chưa có tiếng Việt. Mình thêm đúng một dòng vào danh sách ngôn ngữ, mượn giọng đọc của Windows. Thử thật: Việt sang Anh đúng, Anh sang Việt cũng đúng.",
+  "seed": 7,
+  "heard": "Bản gốc chưa có tiếng Việt. Mình thêm đúng một dòng vào danh sách ngôn ngữ. Mượn giọng đọc của Windows. Thử thật. Việt sang Anh đúng. Anh sang Việt cũng đúng.",
+  "misses": 0,
+  "dur": 8.678,
+  "words": [
+   {
+    "w": "Bản",
+    "start": 0.0,
+    "end": 0.26
+   },
+   {
+    "w": "gốc",
+    "start": 0.26,
+    "end": 0.44
+   },
+   {
+    "w": "chưa",
+    "start": 0.44,
+    "end": 0.6
+   },
+   {
+    "w": "có",
+    "start": 0.6,
+    "end": 0.72
+   },
+   {
+    "w": "tiếng",
+    "start": 0.72,
+    "end": 0.9
+   },
+   {
+    "w": "Việt.",
+    "start": 0.9,
+    "end": 1.08
+   },
+   {
+    "w": "Mình",
+    "start": 1.64,
+    "end": 1.78
+   },
+   {
+    "w": "thêm",
+    "start": 1.78,
+    "end": 2.0
+   },
+   {
+    "w": "đúng",
+    "start": 2.0,
+    "end": 2.18
+   },
+   {
+    "w": "một",
+    "start": 2.18,
+    "end": 2.38
+   },
+   {
+    "w": "dòng",
+    "start": 2.38,
+    "end": 2.58
+   },
+   {
+    "w": "vào",
+    "start": 2.58,
+    "end": 2.74
+   },
+   {
+    "w": "danh",
+    "start": 2.74,
+    "end": 2.96
+   },
+   {
+    "w": "sách",
+    "start": 2.96,
+    "end": 3.1
+   },
+   {
+    "w": "ngôn",
+    "start": 3.1,
+    "end": 3.3
+   },
+   {
+    "w": "ngữ.",
+    "start": 3.3,
+    "end": 3.78
+   },
+   {
+    "w": "Mượn",
+    "start": 3.96,
+    "end": 4.16
+   },
+   {
+    "w": "giọng",
+    "start": 4.16,
+    "end": 4.3
+   },
+   {
+    "w": "đọc",
+    "start": 4.3,
+    "end": 4.5
+   },
+   {
+    "w": "của",
+    "start": 4.5,
+    "end": 4.64
+   },
+   {
+    "w": "Windows.",
+    "start": 4.64,
+    "end": 5.08
+   },
+   {
+    "w": "Thử",
+    "start": 5.6,
+    "end": 5.74
+   },
+   {
+    "w": "thật.",
+    "start": 5.74,
+    "end": 6.26
+   },
+   {
+    "w": "Việt",
+    "start": 6.48,
+    "end": 6.62
+   },
+   {
+    "w": "sang",
+    "start": 6.62,
+    "end": 6.74
+   },
+   {
+    "w": "Anh",
+    "start": 6.74,
+    "end": 6.88
+   },
+   {
+    "w": "đúng.",
+    "start": 6.88,
+    "end": 7.16
+   },
+   {
+    "w": "Anh",
+    "start": 7.58,
+    "end": 7.72
+   },
+   {
+    "w": "sang",
+    "start": 7.72,
+    "end": 7.86
+   },
+   {
+    "w": "Việt",
+    "start": 7.86,
+    "end": 8.08
+   },
+   {
+    "w": "cũng",
+    "start": 8.08,
+    "end": 8.3
+   },
+   {
+    "w": "đúng.",
+    "start": 8.3,
+    "end": 8.52
+   }
+  ]
+ },
+ "l4": {
+  "id": "l4",
+  "text": "Dựng một cuộc họp giả: hai giọng tiếng Anh, một giọng tiếng Việt. Kết quả: mười trên mười câu đúng, tự tách được hai người nói, và cuối buổi tự viết biên bản tiếng Việt.",
+  "seed": 7,
+  "heard": "Dựng một cuộc họp giả, hai giọng tiếng Anh, một giọng tiếng Việt. Kết quả, 10 trên 10 câu đúng, tự tách được hai người nói và cuối buổi tự viết biên bản tiếng Việt.",
+  "misses": 2,
+  "dur": 9.148,
+  "words": [
+   {
+    "w": "Dựng",
+    "start": 0.0,
+    "end": 0.32
+   },
+   {
+    "w": "một",
+    "start": 0.32,
+    "end": 0.52
+   },
+   {
+    "w": "cuộc",
+    "start": 0.52,
+    "end": 0.64
+   },
+   {
+    "w": "họp",
+    "start": 0.64,
+    "end": 0.9
+   },
+   {
+    "w": "giả,",
+    "start": 0.9,
+    "end": 1.38
+   },
+   {
+    "w": "hai",
+    "start": 1.56,
+    "end": 1.66
+   },
+   {
+    "w": "giọng",
+    "start": 1.66,
+    "end": 1.86
+   },
+   {
+    "w": "tiếng",
+    "start": 1.86,
+    "end": 2.04
+   },
+   {
+    "w": "Anh,",
+    "start": 2.04,
+    "end": 2.24
+   },
+   {
+    "w": "một",
+    "start": 2.42,
+    "end": 2.46
+   },
+   {
+    "w": "giọng",
+    "start": 2.46,
+    "end": 2.62
+   },
+   {
+    "w": "tiếng",
+    "start": 2.62,
+    "end": 3.38
+   },
+   {
+    "w": "Việt.",
+    "start": 3.38,
+    "end": 3.38
+   },
+   {
+    "w": "Kết",
+    "start": 3.6,
+    "end": 3.76
+   },
+   {
+    "w": "quả,",
+    "start": 3.76,
+    "end": 4.5
+   },
+   {
+    "w": "10",
+    "start": 4.74,
+    "end": 4.86
+   },
+   {
+    "w": "trên",
+    "start": 4.86,
+    "end": 5.02
+   },
+   {
+    "w": "10",
+    "start": 5.02,
+    "end": 5.2
+   },
+   {
+    "w": "câu",
+    "start": 5.2,
+    "end": 5.4
+   },
+   {
+    "w": "đúng,",
+    "start": 5.4,
+    "end": 5.7
+   },
+   {
+    "w": "tự",
+    "start": 5.88,
+    "end": 6.0
+   },
+   {
+    "w": "tách",
+    "start": 6.0,
+    "end": 6.18
+   },
+   {
+    "w": "được",
+    "start": 6.18,
+    "end": 6.28
+   },
+   {
+    "w": "hai",
+    "start": 6.28,
+    "end": 6.5
+   },
+   {
+    "w": "người",
+    "start": 6.5,
+    "end": 6.72
+   },
+   {
+    "w": "nói",
+    "start": 6.72,
+    "end": 7.02
+   },
+   {
+    "w": "và",
+    "start": 7.02,
+    "end": 7.48
+   },
+   {
+    "w": "cuối",
+    "start": 7.48,
+    "end": 7.7
+   },
+   {
+    "w": "buổi",
+    "start": 7.7,
+    "end": 7.9
+   },
+   {
+    "w": "tự",
+    "start": 7.9,
+    "end": 8.14
+   },
+   {
+    "w": "viết",
+    "start": 8.14,
+    "end": 8.34
+   },
+   {
+    "w": "biên",
+    "start": 8.34,
+    "end": 8.58
+   },
+   {
+    "w": "bản",
+    "start": 8.58,
+    "end": 8.7
+   },
+   {
+    "w": "tiếng",
+    "start": 8.7,
+    "end": 8.94
+   },
+   {
+    "w": "Việt.",
+    "start": 8.94,
+    "end": 9.12
+   }
+  ]
+ },
+ "l5": {
+  "id": "l5",
+  "text": "Nhưng đừng tin chữ miễn phí. Bạn vẫn cần key AI, trả tiền theo lượt dùng. Muốn người bên kia nghe được bản dịch, phải cài thêm cáp âm thanh ảo. Và với Google Meet, bạn phải tự bấm dừng.",
+  "seed": 7,
+  "heard": "nhưng đừng tin chữ miễn phí. Bạn vẫn cần ki ai trả tiền theo lượt dùng. Muốn người bên kia nghe được bản dịch, phải cài thêm cab âm thanh ảo. Và với Google Meet, bạn phải tự bấm dừng.",
+  "misses": 2,
+  "dur": 10.14,
+  "words": [
+   {
+    "w": "nhưng",
+    "start": 0.0,
+    "end": 0.3
+   },
+   {
+    "w": "đừng",
+    "start": 0.3,
+    "end": 0.56
+   },
+   {
+    "w": "tin",
+    "start": 0.56,
+    "end": 0.78
+   },
+   {
+    "w": "chữ",
+    "start": 0.78,
+    "end": 0.98
+   },
+   {
+    "w": "miễn",
+    "start": 0.98,
+    "end": 1.22
+   },
+   {
+    "w": "phí.",
+    "start": 1.22,
+    "end": 1.76
+   },
+   {
+    "w": "Bạn",
+    "start": 1.96,
+    "end": 2.06
+   },
+   {
+    "w": "vẫn",
+    "start": 2.06,
+    "end": 2.26
+   },
+   {
+    "w": "cần",
+    "start": 2.26,
+    "end": 2.44
+   },
+   {
+    "w": "ki",
+    "start": 2.44,
+    "end": 2.6
+   },
+   {
+    "w": "ai",
+    "start": 2.6,
+    "end": 3.02
+   },
+   {
+    "w": "trả",
+    "start": 3.02,
+    "end": 3.4
+   },
+   {
+    "w": "tiền",
+    "start": 3.4,
+    "end": 3.58
+   },
+   {
+    "w": "theo",
+    "start": 3.58,
+    "end": 3.76
+   },
+   {
+    "w": "lượt",
+    "start": 3.76,
+    "end": 4.0
+   },
+   {
+    "w": "dùng.",
+    "start": 4.0,
+    "end": 4.42
+   },
+   {
+    "w": "Muốn",
+    "start": 4.72,
+    "end": 4.88
+   },
+   {
+    "w": "người",
+    "start": 4.88,
+    "end": 5.04
+   },
+   {
+    "w": "bên",
+    "start": 5.04,
+    "end": 5.24
+   },
+   {
+    "w": "kia",
+    "start": 5.24,
+    "end": 5.38
+   },
+   {
+    "w": "nghe",
+    "start": 5.38,
+    "end": 5.56
+   },
+   {
+    "w": "được",
+    "start": 5.56,
+    "end": 5.66
+   },
+   {
+    "w": "bản",
+    "start": 5.66,
+    "end": 5.88
+   },
+   {
+    "w": "dịch,",
+    "start": 5.88,
+    "end": 6.22
+   },
+   {
+    "w": "phải",
+    "start": 6.38,
+    "end": 6.48
+   },
+   {
+    "w": "cài",
+    "start": 6.48,
+    "end": 6.64
+   },
+   {
+    "w": "thêm",
+    "start": 6.64,
+    "end": 6.86
+   },
+   {
+    "w": "cab",
+    "start": 6.86,
+    "end": 7.02
+   },
+   {
+    "w": "âm",
+    "start": 7.02,
+    "end": 7.26
+   },
+   {
+    "w": "thanh",
+    "start": 7.26,
+    "end": 7.44
+   },
+   {
+    "w": "ảo.",
+    "start": 7.44,
+    "end": 7.74
+   },
+   {
+    "w": "Và",
+    "start": 8.02,
+    "end": 8.12
+   },
+   {
+    "w": "với",
+    "start": 8.12,
+    "end": 8.3
+   },
+   {
+    "w": "Google",
+    "start": 8.3,
+    "end": 8.6
+   },
+   {
+    "w": "Meet,",
+    "start": 8.6,
+    "end": 8.86
+   },
+   {
+    "w": "bạn",
+    "start": 9.12,
+    "end": 9.24
+   },
+   {
+    "w": "phải",
+    "start": 9.24,
+    "end": 9.46
+   },
+   {
+    "w": "tự",
+    "start": 9.46,
+    "end": 9.7
+   },
+   {
+    "w": "bấm",
+    "start": 9.7,
+    "end": 9.92
+   },
+   {
+    "w": "dừng.",
+    "start": 9.92,
+    "end": 10.1
+   }
+  ]
+ },
+ "l6": {
+  "id": "l6",
+  "text": "Theo dõi để xem thêm những công cụ mã nguồn mở chạy được thật.",
+  "seed": 7,
+  "heard": "theo dõi để xem thêm những công cụ mã nguồn mở chạy được thật.",
+  "misses": 0,
+  "dur": 3.208,
+  "words": [
+   {
+    "w": "theo",
+    "start": 0.0,
+    "end": 0.28
+   },
+   {
+    "w": "dõi",
+    "start": 0.28,
+    "end": 0.6
+   },
+   {
+    "w": "để",
+    "start": 0.6,
+    "end": 0.8
+   },
+   {
+    "w": "xem",
+    "start": 0.8,
+    "end": 0.98
+   },
+   {
+    "w": "thêm",
+    "start": 0.98,
+    "end": 1.2
+   },
+   {
+    "w": "những",
+    "start": 1.2,
+    "end": 1.42
+   },
+   {
+    "w": "công",
+    "start": 1.42,
+    "end": 1.6
+   },
+   {
+    "w": "cụ",
+    "start": 1.6,
+    "end": 1.88
+   },
+   {
+    "w": "mã",
+    "start": 1.88,
+    "end": 2.1
+   },
+   {
+    "w": "nguồn",
+    "start": 2.1,
+    "end": 2.4
+   },
+   {
+    "w": "mở",
+    "start": 2.4,
+    "end": 2.68
+   },
+   {
+    "w": "chạy",
+    "start": 2.68,
+    "end": 2.86
+   },
+   {
+    "w": "được",
+    "start": 2.86,
+    "end": 3.04
+   },
+   {
+    "w": "thật.",
+    "start": 3.04,
+    "end": 3.14
+   }
+  ]
+ }
+}
