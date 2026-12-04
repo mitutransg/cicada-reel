@@ -4,6 +4,8 @@ Video dọc 1080×1920, 55,6 giây, kể lại việc tự build [Cicada](https:
 
 **Xem video:** [`cicada_reel_mitu.mp4`](cicada_reel_mitu.mp4)
 
+**Mã nguồn Cicada đã thêm tiếng Việt:** [mitutransg/cicada · nhánh `vietnamese-hear-translate`](https://github.com/mitutransg/cicada/tree/vietnamese-hear-translate)
+
 ## Cách làm
 
 | Bước | Công cụ | File |
